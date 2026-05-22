@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Pharmacy Inventory and Availability</title>
+    <link rel="stylesheet" href="/DynaPharmacy/assets/css/styles.css?v=20260511">
+</head>
+<body class="theme-dark">
+    <header class="site-header">
+        <div class="brand">
+            <img id="brandLogo" class="brand-logo" alt="Dynamic Pharmacy logo">
+            <span class="brand-mark" id="brandMark">DP</span>
+            <div class="brand-text">
+                <h1 id="brandName">Dynamic Pharmacy</h1>
+                <p id="brandSubtitle">Inventory and Availability System</p>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#availability">Availability</a>
+            <a href="#announcements">Announcements</a>
+            <a class="btn btn-primary" href="/DynaPharmacy/auth/login.php">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow" id="heroTagline">Real-time inventory. Multi-branch readiness.</p>
+                <h2 class="reveal" id="heroTitle">Mabuhay!, Butika ng Bayan! May tanong kaba halika sa butika, ano tara?</h2>
+                <p class="lead reveal" id="heroSubtitle">Anong hanap mo? I-click ang Availability ng makita mo!</p>
+                <div class="hero-actions reveal">
+                    <a class="btn btn-accent" href="#availability">Search Medicines</a>
+                    <a class="btn btn-ghost" href="/DynaPharmacy/auth/login.php">Admin and Cashier Login</a>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="pulse-card">
+                    <h3>Live Information.</h3>
+                    <div class="metric">
+                        <span class="metric-label">Branches Online</span>
+                        <span class="metric-value" id="branchCount">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Products Tracked</span>
+                        <span class="metric-value" id="productCount">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Low Stock Alerts</span>
+                        <span class="metric-value" id="lowStockCount">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="availability" class="availability">
+            <div class="section-header">
+                <h3>Check Medicine Availability</h3>
+                <p>Search by product name, generic name, batch number, or category.</p>
+            </div>
+            <div class="search-panel">
+                <div class="field">
+                    <label for="searchQuery">Search</label>
+                    <input id="searchQuery" type="text" placeholder="e.g. Paracetamol 500mg">
+                </div>
+                <div class="field">
+                    <label for="branchSelect">Branch</label>
+                    <select id="branchSelect">
+                        <option value="0">All branches</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="searchBtn">Check Availability</button>
+            </div>
+
+            <div class="table-wrap availability-table">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Batch</th>
+                            <th>Expiry</th>
+                            <th>Stock</th>
+                            <th>Branch</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="availabilityResults">
+                        <tr>
+                            <td colspan="7" class="empty">Search to view availability.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="data-table-footer" id="availabilityPagination" aria-label="Medicine availability pagination">
+                    <p id="availabilityPageSummary">Showing 0 results</p>
+                    <div class="pagination-controls">
+                        <button class="page-nav" id="availabilityPrev" type="button">Prev</button>
+                        <div class="page-buttons" id="availabilityPageButtons"></div>
+                        <button class="page-nav" id="availabilityNext" type="button">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="announcements" class="announcements">
+            <div class="section-header">
+                <h3>Promos and Announcements</h3>
+                <p>Updates managed by administrators in the CMS.</p>
+            </div>
+            <div class="announcement-grid" id="announcementGrid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong id="footerName">Dynamic Pharmacy</strong>
+            <p id="footerTagline">Inventory and Availability System</p>
+            <p id="storeHours">Mon-Sat 8:00 AM - 7:00 PM</p>
+        </div>
+        <div>
+            <p>Contact: <span id="contactEmail">lornshimwell@gmail.com</span></p>
+            <p>Hotline: <span id="contactPhone">0906-288-6833</span></p>
+            <p id="contactAddress">Bongabong, Oriental Mindoro</p>
+        </div>
+    </footer>
+
+    <script src="/DynaPharmacy/assets/js/landing.js?v=20260511-2"></script>
+</body>
+</html>
